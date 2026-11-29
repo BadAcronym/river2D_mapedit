@@ -4,10 +4,20 @@
 #include "pd_path.h"
 #include "pd_string_view.h"
 
-#include <stdio.h>
 #include <inttypes.h>
 #include <stdlib.h>
 #include <memory.h>
+
+s_global StringView titleSV  = { .data = "RIVER2D MAP EDITOR", .size = 18};
+s_global StringView newSV    = { .data = "NEW PROJECT",        .size = 11};
+s_global StringView loadSV   = { .data = "LOAD PROJECT",       .size = 12};
+s_global StringView saveSV   = { .data = "SAVE PROJECT",       .size = 12};
+s_global StringView saveasSV = { .data = "SAVE AS",            .size = 7};
+s_global StringView quitSV   = { .data = "QUIT",               .size = 4};
+s_global StringView closeSV  = { .data = "CLOSE",              .size = 5};
+
+s_global StringView collisionSV = { .data = "TOGGLE COLLISION",      .size = 16};
+s_global StringView animationSV = { .data = "EDIT ANIMATION FRAMES", .size = 21};
 
 void meInit
 (
@@ -104,17 +114,6 @@ void meInit
     editor->mapLayers    = 10;
     editor->currentLayer = 1;
 
-    StringView title_sv  = pdCstrSV("RIVER2D MAP EDITOR");
-    StringView new_sv    = pdCstrSV("NEW PROJECT");
-    StringView load_sv   = pdCstrSV("LOAD PROJECT");
-    StringView save_sv   = pdCstrSV("SAVE PROJECT");
-    StringView saveas_sv = pdCstrSV("SAVE AS");
-    StringView quit_sv   = pdCstrSV("QUIT");
-    StringView close_sv  = pdCstrSV("CLOSE");
-
-    StringView collision_sv = pdCstrSV("TOGGLE COLLISION");
-    StringView animation_sv = pdCstrSV("EDIT ANIMATION FRAMES");
-
     rvCreateImage(engine, &engine->planes[ME_PLANE_CURSOR_NULL], 32, 32);
     rvCreateImage(engine, &engine->planes[ME_PLANE_CURRENTFILE], 32, 32);
     rvCreateImage(engine, &engine->planes[ME_PLANE_MAINMENU],
@@ -130,7 +129,7 @@ void meInit
     u08 elements = 3;
 
     rvCreateImage(engine, &engine->planes[ME_PLANE_CONTEXTMENU],
-                        (charsize + hSpacing * 2) * (u32)animation_sv.size,
+                        (charsize + hSpacing * 2) * (u32)animationSV.size,
                         (charsize + vSpacing * 2) * elements);
 
     // always show, for now.
@@ -154,7 +153,7 @@ void meInit
     // title.
     rvButtonSettings set = {0};
     set.img      = &engine->planes[ME_PLANE_MAINMENU];
-    set.name     = &title_sv;
+    set.name     = &titleSV;
     set.font     = ME_PLANE_FONT16;
     set.charsize = charsize;
     set.spacing  = hSpacing;
@@ -167,7 +166,7 @@ void meInit
     rvCreateButton(engine, &set);
 
     set.img     = &engine->planes[ME_PLANE_MAINMENU];
-    set.name    = &new_sv;
+    set.name    = &newSV;
     set.point.y = 0.4f;
     rvCreateButton(engine, &set);
 
@@ -175,7 +174,7 @@ void meInit
     rvCreateButton(engine, &set);
 
     set.img     = &engine->planes[ME_PLANE_MAINMENU];
-    set.name    = &load_sv;
+    set.name    = &loadSV;
     set.point.y = 0.48f;
     set.button  = &editor->load_b;
     rvCreateButton(engine, &set);
@@ -183,18 +182,18 @@ void meInit
     set.img = &engine->planes[ME_PLANE_PAUSEMENU];
     rvCreateButton(engine, &set);
 
-    set.name    = &save_sv;
+    set.name    = &saveSV;
     set.point.y = 0.56f;
     set.button  = &editor->save_b;
     rvCreateButton(engine, &set);
 
-    set.name    = &saveas_sv;
+    set.name    = &saveasSV;
     set.point.y = 0.64f;
     set.button  = &editor->saveas_b;
     rvCreateButton(engine, &set);
 
     set.img     = &engine->planes[ME_PLANE_MAINMENU];
-    set.name    = &quit_sv;
+    set.name    = &quitSV;
     set.point.y = 0.8f;
     set.button  = &editor->quit_b;
     rvCreateButton(engine, &set);
@@ -204,7 +203,7 @@ void meInit
 
     f32 bufHeight = (f32)engine->backbuffer.height;
 
-    set.name      = &close_sv;
+    set.name      = &closeSV;
     set.img       = &engine->planes[ME_PLANE_TILEPICKER];
     set.point.x   = 0.1f + set.charsize / (bufHeight * 2);
     set.point.y   = 0.9f - set.charsize / bufHeight;
@@ -212,7 +211,7 @@ void meInit
     set.alignment = RV_ALIGN_BOTTOMLEFT;
     rvCreateButton(engine, &set);
 
-    set.name      = &collision_sv;
+    set.name      = &collisionSV;
     set.img       = &engine->planes[ME_PLANE_CONTEXTMENU];
     set.button    = &editor->collision_b;
     set.point.x   = 0.0f;
@@ -220,7 +219,7 @@ void meInit
     set.alignment = RV_ALIGN_TOPLEFT;
     rvCreateButton(engine, &set);
 
-    set.name    = &animation_sv;
+    set.name    = &animationSV;
     set.img     = &engine->planes[ME_PLANE_CONTEXTMENU];
     set.point.y = (f32)(charsize + vSpacing) /
                   (f32)engine->planes[ME_PLANE_CONTEXTMENU].height;
