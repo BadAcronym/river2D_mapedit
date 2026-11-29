@@ -1,6 +1,8 @@
 #include "mapedit_main.h"
 #include "me_print_macros.h"
 
+#include "pd_util.h"
+
 void meLoadProject
 (
     EngineData *engine,
@@ -35,10 +37,10 @@ void meLoadProject
 
     ME_DEBUG("loading file: " PRI_SV"\n", ARG_SV(editor->filename));
 
-    char cstr_filename[4096] = {0};
-    pdSVCstr(editor->filename, cstr_filename);
-    FILE *file = fopen(cstr_filename, "rb");
-    if(!file)
+    char cstrFilename[4096];
+    pdSVCstr(editor->filename, cstrFilename);
+    BinBuffer file = pdReadBinFile(cstrFilename);
+    if(!file.data)
     {
         ME_ERROR("could not open file named '"PRI_SV"'.", ARG_SV(editor->inputBuffer));
         meChangeState(editor, ME_STATE_MENU);
@@ -46,7 +48,7 @@ void meLoadProject
     }
 
     rvLoadMapSettings set = {0};
-    set.file      = file;
+    set.file      = &file;
     set.tilesize  = &editor->tilesize;
     set.mapWidth  = &editor->mapWidth;
     set.mapHeight = &editor->mapHeight;
@@ -57,8 +59,7 @@ void meLoadProject
     if(set.errorcode)
     {
         ME_ERROR("failed to load project file: '%s'. Code: %u",
-                 cstr_filename, set.errorcode);
-        fclose(file);
+                 cstrFilename, set.errorcode);
         return;
     }
 
@@ -77,8 +78,6 @@ void meLoadProject
         free(editor->placedTiles);
     }
     editor->placedTiles = map.indices;
-
-    fclose(file);
 }
 
 void meSaveProject

@@ -1,6 +1,8 @@
 #include "mapedit_main.h"
 #include "me_print_macros.h"
 
+#include <inttypes.h>
+
 f_internal bool processButton_function
 (
     RiverControls *controls,

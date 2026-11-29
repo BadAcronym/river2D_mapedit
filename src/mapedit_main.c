@@ -16,7 +16,7 @@ void meInit
 ){
     rvLoadImage_file(engine, pdCstrSV("assets/background.qoi"),
                            &engine->planes[ME_PLANE_BACKGROUND],
-                           RV_CHANNELS_BGRA, 8);
+                           RV_CHANNELS_4_FLIP, 8);
     if(!engine->planes[ME_PLANE_BACKGROUND].data)
     {
         ME_ERROR("unable to load background image.");
@@ -24,7 +24,7 @@ void meInit
 
     rvLoadImage_file(engine, pdCstrSV("assets/black.qoi"),
                            &engine->planes[ME_PLANE_VOID],
-                           RV_CHANNELS_BGRA, 8);
+                           RV_CHANNELS_4_FLIP, 8);
     if(!engine->planes[ME_PLANE_VOID].data)
     {
         ME_ERROR("unable to load black image.");
@@ -32,7 +32,7 @@ void meInit
 
     rvLoadImage_file(engine, pdCstrSV("assets/collision.qoi"),
                            &engine->planes[ME_PLANE_COLLISION],
-                           RV_CHANNELS_BGRA, 8);
+                           RV_CHANNELS_4_FLIP, 8);
     if(!engine->planes[ME_PLANE_COLLISION].data)
     {
         ME_ERROR("unable to load darken image.");
@@ -40,7 +40,7 @@ void meInit
 
     rvLoadImage_file(engine, pdCstrSV("assets/highlight.qoi"),
                            &engine->planes[ME_PLANE_HIGHLIGHT],
-                           RV_CHANNELS_BGRA, 8);
+                           RV_CHANNELS_4_FLIP, 8);
     if(!engine->planes[ME_PLANE_HIGHLIGHT].data)
     {
         ME_ERROR("unable to load highlight image.");
@@ -48,7 +48,7 @@ void meInit
 
     rvLoadImage_file(engine, pdCstrSV("assets/highlight_solid.qoi"),
                            &engine->planes[ME_PLANE_HIGHLIGHT_SOLID],
-                           RV_CHANNELS_BGRA, 8);
+                           RV_CHANNELS_4_FLIP, 8);
     if(!engine->planes[ME_PLANE_HIGHLIGHT_SOLID].data)
     {
         ME_ERROR("unable to load solid highlight image.");
@@ -56,14 +56,14 @@ void meInit
 
     rvLoadImage_file(engine, pdCstrSV("assets/saving.qoi"),
                            &engine->planes[ME_PLANE_ICON_SAVING],
-                           RV_CHANNELS_BGRA, 8);
+                           RV_CHANNELS_4_FLIP, 8);
     if(!engine->planes[ME_PLANE_ICON_SAVING].data)
     {
         ME_ERROR("unable to load saving icon.");
     }
     rvLoadImage_file(engine, pdCstrSV("assets/saved.qoi"),
                            &engine->planes[ME_PLANE_ICON_SAVED],
-                           RV_CHANNELS_BGRA, 8);
+                           RV_CHANNELS_4_FLIP, 8);
     if(!engine->planes[ME_PLANE_ICON_SAVED].data)
     {
         ME_ERROR("unable to load saved icon.");
@@ -71,21 +71,21 @@ void meInit
 
     rvLoadImage_file(engine, pdCstrSV("assets/cursor_default.qoi"),
                            &engine->planes[ME_PLANE_CURSOR_DEFAULT],
-                           RV_CHANNELS_BGRA, 8);
+                           RV_CHANNELS_4_FLIP, 8);
     if(!engine->planes[ME_PLANE_CURSOR_DEFAULT].data)
     {
         ME_ERROR("unable to load default cursor.");
     }
     rvLoadImage_file(engine, pdCstrSV("assets/cursor_hover.qoi"),
                            &engine->planes[ME_PLANE_CURSOR_HOVER],
-                           RV_CHANNELS_BGRA, 8);
+                           RV_CHANNELS_4_FLIP, 8);
     if(!engine->planes[ME_PLANE_CURSOR_HOVER].data)
     {
         ME_ERROR("unable to load hover cursor.");
     }
     rvLoadImage_file(engine, pdCstrSV("assets/cursor_place.qoi"),
                            &engine->planes[ME_PLANE_CURSOR_PLACE],
-                           RV_CHANNELS_BGRA, 8);
+                           RV_CHANNELS_4_FLIP, 8);
     if(!engine->planes[ME_PLANE_CURSOR_PLACE].data)
     {
         ME_ERROR("unable to load place cursor.");
@@ -93,7 +93,7 @@ void meInit
 
     rvLoadImage_file(engine, pdCstrSV("assets/font_default_16.qoi"),
                            &engine->planes[ME_PLANE_FONT16],
-                           RV_CHANNELS_BGRA, 8);
+                           RV_CHANNELS_4_FLIP, 8);
     if(!engine->planes[ME_PLANE_FONT16].data)
     {
         ME_ERROR("unable to load font image.");
@@ -254,7 +254,7 @@ void meInit
 
         RiverImage tmp;
 
-        rvLoadImage_file(engine, expanded, &tmp, RV_CHANNELS_BGRA, 8);
+        rvLoadImage_file(engine, expanded, &tmp, RV_CHANNELS_4_FLIP, 8);
         rvAppendImage(engine, &tmp, &engine->planes[ME_PLANE_TILESHEET],
                             RV_VERTICAL);
 
