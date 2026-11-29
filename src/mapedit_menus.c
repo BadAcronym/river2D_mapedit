@@ -85,88 +85,88 @@ f_internal void nextButton
         goto down;
     }
 
-    if(editor->i_button == 0)
+    if(editor->iButton == 0)
     {
-        editor->quit_b.status |= RV_BIT_HOVER;
+        editor->quitButton.status |= RV_BIT_HOVER;
     }
-    else if(editor->i_button == 2)
+    else if(editor->iButton == 2)
     {
-        editor->load_b.status &= ~RV_BIT_HOVER;
-        editor->new_b.status  |= RV_BIT_HOVER;
-        --editor->i_button;
+        editor->loadButton.status &= ~RV_BIT_HOVER;
+        editor->newButton.status  |= RV_BIT_HOVER;
+        --editor->iButton;
     }
-    else if(editor->i_button == 3)
+    else if(editor->iButton == 3)
     {
-        editor->save_b.status &= ~RV_BIT_HOVER;
-        editor->load_b.status |= RV_BIT_HOVER;
-        --editor->i_button;
+        editor->saveButton.status &= ~RV_BIT_HOVER;
+        editor->loadButton.status |= RV_BIT_HOVER;
+        --editor->iButton;
     }
-    else if(editor->i_button == 4)
+    else if(editor->iButton == 4)
     {
-        editor->saveas_b.status &= ~RV_BIT_HOVER;
-        editor->save_b.status   |= RV_BIT_HOVER;
-        --editor->i_button;
+        editor->saveasButton.status &= ~RV_BIT_HOVER;
+        editor->saveButton.status   |= RV_BIT_HOVER;
+        --editor->iButton;
     }
-    else if(editor->previousState && editor->i_button == 5)
+    else if(editor->previousState && editor->iButton == 5)
     {
-        editor->quit_b.status   &= ~RV_BIT_HOVER;
-        editor->saveas_b.status |= RV_BIT_HOVER;
-        --editor->i_button;
+        editor->quitButton.status   &= ~RV_BIT_HOVER;
+        editor->saveasButton.status |= RV_BIT_HOVER;
+        --editor->iButton;
     }
-    else if(editor->i_button == 5)
+    else if(editor->iButton == 5)
     {
-        editor->quit_b.status &= ~RV_BIT_HOVER;
-        editor->save_b.status |= RV_BIT_HOVER;
-        editor->i_button = 3;
+        editor->quitButton.status &= ~RV_BIT_HOVER;
+        editor->saveButton.status |= RV_BIT_HOVER;
+        editor->iButton = 3;
     }
 
     return;
 
 down:
-    if(editor->i_button == 5)
+    if(editor->iButton == 5)
     {
         return;
     }
-    else if(editor->i_button == 0)
+    else if(editor->iButton == 0)
     {
-        editor->new_b.status |= RV_BIT_HOVER;
-        ++editor->i_button;
+        editor->newButton.status |= RV_BIT_HOVER;
+        ++editor->iButton;
     }
-    else if(editor->i_button == 1)
+    else if(editor->iButton == 1)
     {
-        editor->new_b.status  &= ~RV_BIT_HOVER;
-        editor->load_b.status |= RV_BIT_HOVER;
-        ++editor->i_button;
+        editor->newButton.status  &= ~RV_BIT_HOVER;
+        editor->loadButton.status |= RV_BIT_HOVER;
+        ++editor->iButton;
     }
-    else if(editor->previousState && editor->i_button == 2)
+    else if(editor->previousState && editor->iButton == 2)
     {
-        editor->load_b.status &= ~RV_BIT_HOVER;
-        editor->save_b.status |= RV_BIT_HOVER;
-        ++editor->i_button;
+        editor->loadButton.status &= ~RV_BIT_HOVER;
+        editor->saveButton.status |= RV_BIT_HOVER;
+        ++editor->iButton;
     }
-    else if(editor->i_button == 2)
+    else if(editor->iButton == 2)
     {
-        editor->load_b.status &= ~RV_BIT_HOVER;
-        editor->quit_b.status |= RV_BIT_HOVER;
-        ++editor->i_button;
+        editor->loadButton.status &= ~RV_BIT_HOVER;
+        editor->quitButton.status |= RV_BIT_HOVER;
+        ++editor->iButton;
     }
-    else if(editor->previousState && editor->i_button == 3)
+    else if(editor->previousState && editor->iButton == 3)
     {
-        editor->save_b.status   &= ~RV_BIT_HOVER;
-        editor->saveas_b.status |= RV_BIT_HOVER;
-        ++editor->i_button;
+        editor->saveButton.status   &= ~RV_BIT_HOVER;
+        editor->saveasButton.status |= RV_BIT_HOVER;
+        ++editor->iButton;
     }
-    else if(editor->i_button == 3)
+    else if(editor->iButton == 3)
     {
-        editor->save_b.status &= ~RV_BIT_HOVER;
-        editor->quit_b.status |= RV_BIT_HOVER;
-        editor->i_button = 5;
+        editor->saveButton.status &= ~RV_BIT_HOVER;
+        editor->quitButton.status |= RV_BIT_HOVER;
+        editor->iButton = 5;
     }
-    else if(editor->i_button == 4)
+    else if(editor->iButton == 4)
     {
-        editor->saveas_b.status &= ~RV_BIT_HOVER;
-        editor->quit_b.status   |= RV_BIT_HOVER;
-        ++editor->i_button;
+        editor->saveasButton.status &= ~RV_BIT_HOVER;
+        editor->quitButton.status   |= RV_BIT_HOVER;
+        ++editor->iButton;
     }
 }
 
@@ -175,58 +175,58 @@ f_internal void pollHovers
     EngineData *engine,
     EditorData *editor
 ){
-    if(rvInsideRect(&engine->controls.pointer, &editor->new_b.area))
+    if(rvInsideRect(&engine->controls.pointer, &editor->newButton.area))
     {
-        editor->new_b.status    |= RV_BIT_HOVER;
-        editor->load_b.status   &= ~RV_BIT_HOVER;
-        editor->save_b.status   &= ~RV_BIT_HOVER;
-        editor->saveas_b.status &= ~RV_BIT_HOVER;
-        editor->quit_b.status   &= ~RV_BIT_HOVER;
+        editor->newButton.status    |= RV_BIT_HOVER;
+        editor->loadButton.status   &= ~RV_BIT_HOVER;
+        editor->saveButton.status   &= ~RV_BIT_HOVER;
+        editor->saveasButton.status &= ~RV_BIT_HOVER;
+        editor->quitButton.status   &= ~RV_BIT_HOVER;
         return;
     }
-    else if(rvInsideRect(&engine->controls.pointer, &editor->load_b.area))
+    else if(rvInsideRect(&engine->controls.pointer, &editor->loadButton.area))
     {
-        editor->new_b.status    &= ~RV_BIT_HOVER;
-        editor->load_b.status   |= RV_BIT_HOVER;
-        editor->save_b.status   &= ~RV_BIT_HOVER;
-        editor->saveas_b.status &= ~RV_BIT_HOVER;
-        editor->quit_b.status   &= ~RV_BIT_HOVER;
+        editor->newButton.status    &= ~RV_BIT_HOVER;
+        editor->loadButton.status   |= RV_BIT_HOVER;
+        editor->saveButton.status   &= ~RV_BIT_HOVER;
+        editor->saveasButton.status &= ~RV_BIT_HOVER;
+        editor->quitButton.status   &= ~RV_BIT_HOVER;
         return;
     }
-    else if(rvInsideRect(&engine->controls.pointer, &editor->save_b.area))
+    else if(rvInsideRect(&engine->controls.pointer, &editor->saveButton.area))
     {
-        editor->new_b.status    &= ~RV_BIT_HOVER;
-        editor->load_b.status   &= ~RV_BIT_HOVER;
-        editor->save_b.status   |= RV_BIT_HOVER;
-        editor->saveas_b.status &= ~RV_BIT_HOVER;
-        editor->quit_b.status   &= ~RV_BIT_HOVER;
+        editor->newButton.status    &= ~RV_BIT_HOVER;
+        editor->loadButton.status   &= ~RV_BIT_HOVER;
+        editor->saveButton.status   |= RV_BIT_HOVER;
+        editor->saveasButton.status &= ~RV_BIT_HOVER;
+        editor->quitButton.status   &= ~RV_BIT_HOVER;
         return;
     }
-    else if(rvInsideRect(&engine->controls.pointer, &editor->saveas_b.area))
+    else if(rvInsideRect(&engine->controls.pointer, &editor->saveasButton.area))
     {
-        editor->new_b.status    &= ~RV_BIT_HOVER;
-        editor->load_b.status   &= ~RV_BIT_HOVER;
-        editor->save_b.status   &= ~RV_BIT_HOVER;
-        editor->saveas_b.status |= RV_BIT_HOVER;
-        editor->quit_b.status   &= ~RV_BIT_HOVER;
+        editor->newButton.status    &= ~RV_BIT_HOVER;
+        editor->loadButton.status   &= ~RV_BIT_HOVER;
+        editor->saveButton.status   &= ~RV_BIT_HOVER;
+        editor->saveasButton.status |= RV_BIT_HOVER;
+        editor->quitButton.status   &= ~RV_BIT_HOVER;
         return;
     }
-    else if(rvInsideRect(&engine->controls.pointer, &editor->quit_b.area))
+    else if(rvInsideRect(&engine->controls.pointer, &editor->quitButton.area))
     {
-        editor->new_b.status    &= ~RV_BIT_HOVER;
-        editor->load_b.status   &= ~RV_BIT_HOVER;
-        editor->save_b.status   &= ~RV_BIT_HOVER;
-        editor->saveas_b.status &= ~RV_BIT_HOVER;
-        editor->quit_b.status   |= RV_BIT_HOVER;
+        editor->newButton.status    &= ~RV_BIT_HOVER;
+        editor->loadButton.status   &= ~RV_BIT_HOVER;
+        editor->saveButton.status   &= ~RV_BIT_HOVER;
+        editor->saveasButton.status &= ~RV_BIT_HOVER;
+        editor->quitButton.status   |= RV_BIT_HOVER;
         return;
     }
-    else if(!editor->i_button)
+    else if(!editor->iButton)
     {
-        editor->new_b.status    &= ~RV_BIT_HOVER;
-        editor->load_b.status   &= ~RV_BIT_HOVER;
-        editor->save_b.status   &= ~RV_BIT_HOVER;
-        editor->saveas_b.status &= ~RV_BIT_HOVER;
-        editor->quit_b.status   &= ~RV_BIT_HOVER;
+        editor->newButton.status    &= ~RV_BIT_HOVER;
+        editor->loadButton.status   &= ~RV_BIT_HOVER;
+        editor->saveButton.status   &= ~RV_BIT_HOVER;
+        editor->saveasButton.status &= ~RV_BIT_HOVER;
+        editor->quitButton.status   &= ~RV_BIT_HOVER;
     }
 }
 
@@ -266,17 +266,18 @@ void mePollMainMenu
         engine->controls.keymap &= ~ME_BIT_DOWN;
     }
 
-    if(editor->new_b.status & RV_BIT_HOVER)
+    if(editor->newButton.status & RV_BIT_HOVER)
     {
         rvChangeCursor(engine, &engine->planes[ME_PLANE_CURSOR_HOVER]);
 
-        f32 length = editor->new_b.area.lowRight.x - editor->new_b.area.upLeft.x;
+        f32 length = editor->newButton.area.lowRight.x -
+                     editor->newButton.area.upLeft.x;
         f32 fX     = (f32)(engine->backbuffer.width);
         f32 fY     = (f32)(engine->backbuffer.height);
 
         comp.src        = &engine->planes[ME_PLANE_HIGHLIGHT];
-        comp.offsetDstX = (u32)(editor->new_b.area.upLeft.x * fX);
-        comp.offsetDstY = (u32)(editor->new_b.area.upLeft.y * fY + 20);
+        comp.offsetDstX = (u32)(editor->newButton.area.upLeft.x * fX);
+        comp.offsetDstY = (u32)(editor->newButton.area.upLeft.y * fY + 20);
         comp.cropWidth  = (u32)(length * fX);
         comp.cropHeight = 5;
 
@@ -300,17 +301,18 @@ void mePollMainMenu
             engine->controls.buttonmap &= ~ME_BIT_LEFTM;
         }
     }
-    else if(editor->load_b.status & RV_BIT_HOVER)
+    else if(editor->loadButton.status & RV_BIT_HOVER)
     {
         rvChangeCursor(engine, &engine->planes[ME_PLANE_CURSOR_HOVER]);
 
-        f32 length = editor->load_b.area.lowRight.x - editor->load_b.area.upLeft.x;
+        f32 length = editor->loadButton.area.lowRight.x -
+                     editor->loadButton.area.upLeft.x;
         f32 fX     = (f32)(engine->backbuffer.width);
         f32 fY     = (f32)(engine->backbuffer.height);
 
         comp.src        = &engine->planes[ME_PLANE_HIGHLIGHT];
-        comp.offsetDstX = (u32)(editor->load_b.area.upLeft.x * fX);
-        comp.offsetDstY = (u32)(editor->load_b.area.upLeft.y * fY + 20);
+        comp.offsetDstX = (u32)(editor->loadButton.area.upLeft.x * fX);
+        comp.offsetDstY = (u32)(editor->loadButton.area.upLeft.y * fY + 20);
         comp.cropWidth  = (u32)(length * fX);
         comp.cropHeight = 5;
 
@@ -325,17 +327,18 @@ void mePollMainMenu
             meChangeState(editor, ME_STATE_LOAD);
         }
     }
-    else if(editor->quit_b.status & RV_BIT_HOVER)
+    else if(editor->quitButton.status & RV_BIT_HOVER)
     {
         rvChangeCursor(engine, &engine->planes[ME_PLANE_CURSOR_HOVER]);
 
-        f32 length = editor->quit_b.area.lowRight.x - editor->quit_b.area.upLeft.x;
+        f32 length = editor->quitButton.area.lowRight.x -
+                     editor->quitButton.area.upLeft.x;
         f32 fX     = (f32)(engine->backbuffer.width);
         f32 fY     = (f32)(engine->backbuffer.height);
 
         comp.src        = &engine->planes[ME_PLANE_HIGHLIGHT];
-        comp.offsetDstX = (u32)(editor->quit_b.area.upLeft.x * fX);
-        comp.offsetDstY = (u32)(editor->quit_b.area.upLeft.y * fY + 20);
+        comp.offsetDstX = (u32)(editor->quitButton.area.upLeft.x * fX);
+        comp.offsetDstY = (u32)(editor->quitButton.area.upLeft.y * fY + 20);
         comp.cropWidth  = (u32)(length * fX);
         comp.cropHeight = 5;
 
@@ -347,17 +350,18 @@ void mePollMainMenu
             engine->running = false;
         }
     }
-    else if(editor->previousState && editor->save_b.status & RV_BIT_HOVER)
+    else if(editor->previousState && editor->saveButton.status & RV_BIT_HOVER)
     {
         rvChangeCursor(engine, &engine->planes[ME_PLANE_CURSOR_HOVER]);
 
-        f32 length = editor->save_b.area.lowRight.x - editor->save_b.area.upLeft.x;
+        f32 length = editor->saveButton.area.lowRight.x -
+                     editor->saveButton.area.upLeft.x;
         f32 fX     = (f32)(engine->backbuffer.width);
         f32 fY     = (f32)(engine->backbuffer.height);
 
         comp.src        = &engine->planes[ME_PLANE_HIGHLIGHT];
-        comp.offsetDstX = (u32)(editor->save_b.area.upLeft.x * fX);
-        comp.offsetDstY = (u32)(editor->save_b.area.upLeft.y * fY + 20);
+        comp.offsetDstX = (u32)(editor->saveButton.area.upLeft.x * fX);
+        comp.offsetDstY = (u32)(editor->saveButton.area.upLeft.y * fY + 20);
         comp.cropWidth  = (u32)(length * fX);
         comp.cropHeight = 5;
 
@@ -371,17 +375,18 @@ void mePollMainMenu
             meSaveProject(engine, editor);
         }
     }
-    else if(editor->previousState && editor->saveas_b.status & RV_BIT_HOVER)
+    else if(editor->previousState && editor->saveasButton.status & RV_BIT_HOVER)
     {
         rvChangeCursor(engine, &engine->planes[ME_PLANE_CURSOR_HOVER]);
 
-        f32 length = editor->saveas_b.area.lowRight.x - editor->saveas_b.area.upLeft.x;
+        f32 length = editor->saveasButton.area.lowRight.x -
+                     editor->saveasButton.area.upLeft.x;
         f32 fX     = (f32)(engine->backbuffer.width);
         f32 fY     = (f32)(engine->backbuffer.height);
 
         comp.src        = &engine->planes[ME_PLANE_HIGHLIGHT];
-        comp.offsetDstX = (u32)(editor->saveas_b.area.upLeft.x * fX);
-        comp.offsetDstY = (u32)(editor->saveas_b.area.upLeft.y * fY + 20);
+        comp.offsetDstX = (u32)(editor->saveasButton.area.upLeft.x * fX);
+        comp.offsetDstY = (u32)(editor->saveasButton.area.upLeft.y * fY + 20);
         comp.cropWidth  = (u32)(length * fX);
         comp.cropHeight = 5;
 
@@ -394,7 +399,7 @@ void mePollMainMenu
             meChangeState(editor, ME_STATE_SAVEAS);
         }
     }
-    else if(!editor->i_button)
+    else if(!editor->iButton)
     {
         rvChangeCursor(engine, &engine->planes[ME_PLANE_CURSOR_DEFAULT]);
 
@@ -493,17 +498,17 @@ f_internal void drawContextMenu
     f32 fOffsetX = (f32)comp.offsetDstX / fX;
     f32 fOffsetY = (f32)comp.offsetDstY / fY;
 
-    f32 collision_length = (f32)editor->collision_b.name.size * (17.0f) / fX + fPad;
-    editor->collision_b.area.upLeft.x   = fOffsetX + fPad;
-    editor->collision_b.area.upLeft.y   = fOffsetY;
-    editor->collision_b.area.lowRight.x = fOffsetX + collision_length;
-    editor->collision_b.area.lowRight.y = fOffsetY + 16.0f / fY + fPad / 2;
+    f32 collision_length = (f32)editor->collisionButton.name.size * (17.0f) / fX + fPad;
+    editor->collisionButton.area.upLeft.x   = fOffsetX + fPad;
+    editor->collisionButton.area.upLeft.y   = fOffsetY;
+    editor->collisionButton.area.lowRight.x = fOffsetX + collision_length;
+    editor->collisionButton.area.lowRight.y = fOffsetY + 16.0f / fY + fPad / 2;
 
-    f32 animation_length = (f32)editor->animation_b.name.size * 17.0f / fX + fPad;
-    editor->animation_b.area.upLeft.x   = fOffsetX + fPad;
-    editor->animation_b.area.upLeft.y   = fOffsetY + 16.0f / fY + fPad;
-    editor->animation_b.area.lowRight.x = fOffsetX + animation_length;
-    editor->animation_b.area.lowRight.y = fOffsetY + 32.0f / fY + fPad * 1.5f;
+    f32 animation_length = (f32)editor->animationButton.name.size * 17.0f / fX + fPad;
+    editor->animationButton.area.upLeft.x   = fOffsetX + fPad;
+    editor->animationButton.area.upLeft.y   = fOffsetY + 16.0f / fY + fPad;
+    editor->animationButton.area.lowRight.x = fOffsetX + animation_length;
+    editor->animationButton.area.lowRight.y = fOffsetY + 32.0f / fY + fPad * 1.5f;
 
     comp.src         = &engine->planes[ME_PLANE_CONTEXTMENU];
     comp.offsetDstX += padding;
@@ -717,23 +722,23 @@ f_internal void pollContextMenu
     }
 
     // to make room for key controls later
-    if(rvInsideRect(&engine->controls.pointer, &editor->collision_b.area))
+    if(rvInsideRect(&engine->controls.pointer, &editor->collisionButton.area))
     {
         rvChangeCursor(engine, &engine->planes[ME_PLANE_CURSOR_HOVER]);
-        editor->collision_b.status |= RV_BIT_HOVER;
-        editor->animation_b.status &= ~RV_BIT_HOVER;
+        editor->collisionButton.status |= RV_BIT_HOVER;
+        editor->animationButton.status &= ~RV_BIT_HOVER;
     }
-    else if(rvInsideRect(&engine->controls.pointer, &editor->animation_b.area))
+    else if(rvInsideRect(&engine->controls.pointer, &editor->animationButton.area))
     {
         rvChangeCursor(engine, &engine->planes[ME_PLANE_CURSOR_HOVER]);
-        editor->collision_b.status &= ~RV_BIT_HOVER;
-        editor->animation_b.status |= RV_BIT_HOVER;
+        editor->collisionButton.status &= ~RV_BIT_HOVER;
+        editor->animationButton.status |= RV_BIT_HOVER;
     }
     else
     {
         rvChangeCursor(engine, &engine->planes[ME_PLANE_CURSOR_DEFAULT]);
-        editor->collision_b.status &= ~RV_BIT_HOVER;
-        editor->animation_b.status &= ~RV_BIT_HOVER;
+        editor->collisionButton.status &= ~RV_BIT_HOVER;
+        editor->animationButton.status &= ~RV_BIT_HOVER;
     }
 
     f32 fX = (f32)(engine->backbuffer.width);
@@ -747,13 +752,13 @@ f_internal void pollContextMenu
     comp.pictop = RV_PICTOP_OVER;
     comp.src    = &engine->planes[ME_PLANE_BACKGROUND];
 
-    if(editor->collision_b.status & RV_BIT_HOVER)
+    if(editor->collisionButton.status & RV_BIT_HOVER)
     {
-        f32 length = editor->collision_b.area.lowRight.x -
-                       editor->collision_b.area.upLeft.x;
+        f32 length = editor->collisionButton.area.lowRight.x -
+                       editor->collisionButton.area.upLeft.x;
 
-        comp.offsetDstX = (u32)(editor->collision_b.area.upLeft.x * fX);
-        comp.offsetDstY = (u32)(editor->collision_b.area.upLeft.y * fY) + 20;
+        comp.offsetDstX = (u32)(editor->collisionButton.area.upLeft.x * fX);
+        comp.offsetDstY = (u32)(editor->collisionButton.area.upLeft.y * fY) + 20;
         comp.cropWidth  = (u32)(length * fX);
         comp.cropHeight = 5;
         rvCompositeImage(engine, &comp);
@@ -769,13 +774,13 @@ f_internal void pollContextMenu
             return;
         }
     }
-    else if(editor->animation_b.status & RV_BIT_HOVER)
+    else if(editor->animationButton.status & RV_BIT_HOVER)
     {
-        f32 length = editor->animation_b.area.lowRight.x -
-                       editor->animation_b.area.upLeft.x;
+        f32 length = editor->animationButton.area.lowRight.x -
+                       editor->animationButton.area.upLeft.x;
 
-        comp.offsetDstX = (u32)(editor->animation_b.area.upLeft.x * fX);
-        comp.offsetDstY = (u32)(editor->animation_b.area.upLeft.y * fY) + 20;
+        comp.offsetDstX = (u32)(editor->animationButton.area.upLeft.x * fX);
+        comp.offsetDstY = (u32)(editor->animationButton.area.upLeft.y * fY) + 20;
         comp.cropWidth  = (u32)(length * fX);
         comp.cropHeight = 5;
         rvCompositeImage(engine, &comp);
@@ -842,18 +847,18 @@ f_internal void pollTilePicker
         engine->controls.keymap &= ~ME_BIT_INCREASE;
     }
 
-    if(rvInsideRect(&engine->controls.pointer, &editor->close_b.area))
+    if(rvInsideRect(&engine->controls.pointer, &editor->closeButton.area))
     {
         rvChangeCursor(engine, &engine->planes[ME_PLANE_CURSOR_HOVER]);
 
-        f32 length = editor->close_b.area.lowRight.x -
-                       editor->close_b.area.upLeft.x;
+        f32 length = editor->closeButton.area.lowRight.x -
+                       editor->closeButton.area.upLeft.x;
 
         comp.src        = &engine->planes[ME_PLANE_HIGHLIGHT];
         comp.offsetSrcX = 0;
         comp.offsetSrcY = 0;
-        comp.offsetDstX = (u32)(editor->close_b.area.upLeft.x * fX);
-        comp.offsetDstY = (u32)(editor->close_b.area.upLeft.y * fY + 20);
+        comp.offsetDstX = (u32)(editor->closeButton.area.upLeft.x * fX);
+        comp.offsetDstY = (u32)(editor->closeButton.area.upLeft.y * fY + 20);
         comp.cropWidth  = (u32)(length * fX);
         comp.cropHeight = 5;
 

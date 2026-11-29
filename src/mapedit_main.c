@@ -8,14 +8,13 @@
 #include <stdlib.h>
 #include <memory.h>
 
-s_global StringView titleSV  = { .data = "RIVER2D MAP EDITOR", .size = 18};
-s_global StringView newSV    = { .data = "NEW PROJECT",        .size = 11};
-s_global StringView loadSV   = { .data = "LOAD PROJECT",       .size = 12};
-s_global StringView saveSV   = { .data = "SAVE PROJECT",       .size = 12};
-s_global StringView saveasSV = { .data = "SAVE AS",            .size = 7};
-s_global StringView quitSV   = { .data = "QUIT",               .size = 4};
-s_global StringView closeSV  = { .data = "CLOSE",              .size = 5};
-
+s_global StringView titleSV     = { .data = "RIVER2D MAP EDITOR",    .size = 18};
+s_global StringView newSV       = { .data = "NEW PROJECT",           .size = 11};
+s_global StringView loadSV      = { .data = "LOAD PROJECT",          .size = 12};
+s_global StringView saveSV      = { .data = "SAVE PROJECT",          .size = 12};
+s_global StringView saveasSV    = { .data = "SAVE AS",               .size = 7};
+s_global StringView quitSV      = { .data = "QUIT",                  .size = 4};
+s_global StringView closeSV     = { .data = "CLOSE",                 .size = 5};
 s_global StringView collisionSV = { .data = "TOGGLE COLLISION",      .size = 16};
 s_global StringView animationSV = { .data = "EDIT ANIMATION FRAMES", .size = 21};
 
@@ -159,7 +158,7 @@ void meInit
     set.spacing  = hSpacing;
     set.point.x  = 0.5f;
     set.point.y  = 0.2f;
-    set.button   = &editor->new_b;
+    set.button   = &editor->newButton;
     rvCreateButton(engine, &set);
 
     set.img = &engine->planes[ME_PLANE_PAUSEMENU];
@@ -176,7 +175,7 @@ void meInit
     set.img     = &engine->planes[ME_PLANE_MAINMENU];
     set.name    = &loadSV;
     set.point.y = 0.48f;
-    set.button  = &editor->load_b;
+    set.button  = &editor->loadButton;
     rvCreateButton(engine, &set);
 
     set.img = &engine->planes[ME_PLANE_PAUSEMENU];
@@ -184,18 +183,18 @@ void meInit
 
     set.name    = &saveSV;
     set.point.y = 0.56f;
-    set.button  = &editor->save_b;
+    set.button  = &editor->saveButton;
     rvCreateButton(engine, &set);
 
     set.name    = &saveasSV;
     set.point.y = 0.64f;
-    set.button  = &editor->saveas_b;
+    set.button  = &editor->saveasButton;
     rvCreateButton(engine, &set);
 
     set.img     = &engine->planes[ME_PLANE_MAINMENU];
     set.name    = &quitSV;
     set.point.y = 0.8f;
-    set.button  = &editor->quit_b;
+    set.button  = &editor->quitButton;
     rvCreateButton(engine, &set);
 
     set.img = &engine->planes[ME_PLANE_PAUSEMENU];
@@ -207,13 +206,13 @@ void meInit
     set.img       = &engine->planes[ME_PLANE_TILEPICKER];
     set.point.x   = 0.1f + set.charsize / (bufHeight * 2);
     set.point.y   = 0.9f - set.charsize / bufHeight;
-    set.button    = &editor->close_b;
+    set.button    = &editor->closeButton;
     set.alignment = RV_ALIGN_BOTTOMLEFT;
     rvCreateButton(engine, &set);
 
     set.name      = &collisionSV;
     set.img       = &engine->planes[ME_PLANE_CONTEXTMENU];
-    set.button    = &editor->collision_b;
+    set.button    = &editor->collisionButton;
     set.point.x   = 0.0f;
     set.point.y   = 0.0f;
     set.alignment = RV_ALIGN_TOPLEFT;
@@ -223,7 +222,7 @@ void meInit
     set.img     = &engine->planes[ME_PLANE_CONTEXTMENU];
     set.point.y = (f32)(charsize + vSpacing) /
                   (f32)engine->planes[ME_PLANE_CONTEXTMENU].height;
-    set.button  = &editor->animation_b;
+    set.button  = &editor->animationButton;
     rvCreateButton(engine, &set);
 
     char listed[4096 * 12];
@@ -370,7 +369,7 @@ void meChangeState
 
     if(nextState == ME_STATE_MENU)
     {
-        editor->i_button = 0;
+        editor->iButton = 0;
     }
 
     editor->previousState = editor->currentState;
