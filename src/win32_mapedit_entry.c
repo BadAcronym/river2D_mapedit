@@ -127,7 +127,7 @@ LRESULT CALLBACK win32WindowCallback
         }
         case WM_MOUSEWHEEL:
         {
-            int32_t scrollAmount = GET_WHEEL_DELTA_WPARAM(wParam) / WHEEL_DELTA;
+            i32 scrollAmount = GET_WHEEL_DELTA_WPARAM(wParam) / WHEEL_DELTA;
             if(scrollAmount > 0)
             {
                 meScroll(_editor, false);

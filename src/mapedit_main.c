@@ -281,8 +281,8 @@ void meInit
     editor->actions  = malloc(ME_MAX_ACTIONS * sizeof(Action));
     for(u32 i = 0; i < ME_MAX_ACTIONS; ++i)
     {
-        editor->actions[i].stroke_start.s  = I64MIN;
-        editor->actions[i].stroke_start.ns = I64MIN;
+        editor->actions[i].strokeStart.s  = I64MIN;
+        editor->actions[i].strokeStart.ns = I64MIN;
     }
 
     if(!editor->inputBuffer.data)
@@ -341,7 +341,7 @@ void meInit
     editor->currentState = ME_STATE_MENU;
 }
 
-int32_t meShutdown
+i32 meShutdown
 (
     EditorData *editor
 ){

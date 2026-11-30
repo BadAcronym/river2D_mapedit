@@ -115,10 +115,10 @@
 
 typedef struct Action
 {
-    RiverTime stroke_start;
-    u64       map_index;
-    TileIndex prev_tile;
-    TileIndex new_tile;
+    RiverTime strokeStart;
+    u64       mapIndex;
+    TileIndex prevTile;
+    TileIndex newTile;
 }
 Action;
 
@@ -169,7 +169,7 @@ extern void meInit
     EditorData *editor
 );
 
-int32_t meShutdown
+i32 meShutdown
 (
     EditorData *editor
 );
