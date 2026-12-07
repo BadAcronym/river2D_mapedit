@@ -80,49 +80,47 @@ f_internal void nextButton
     EditorData *editor,
     bool       upward
 ){
-    if(!upward)
+    if(upward)
     {
-        goto down;
+        if(editor->iButton == 0)
+        {
+            editor->quitButton.status |= RV_BIT_HOVER;
+        }
+        else if(editor->iButton == 2)
+        {
+            editor->loadButton.status &= ~RV_BIT_HOVER;
+            editor->newButton.status  |= RV_BIT_HOVER;
+            --editor->iButton;
+        }
+        else if(editor->iButton == 3)
+        {
+            editor->saveButton.status &= ~RV_BIT_HOVER;
+            editor->loadButton.status |= RV_BIT_HOVER;
+            --editor->iButton;
+        }
+        else if(editor->iButton == 4)
+        {
+            editor->saveasButton.status &= ~RV_BIT_HOVER;
+            editor->saveButton.status   |= RV_BIT_HOVER;
+            --editor->iButton;
+        }
+        else if(editor->previousState && editor->iButton == 5)
+        {
+            editor->quitButton.status   &= ~RV_BIT_HOVER;
+            editor->saveasButton.status |= RV_BIT_HOVER;
+            --editor->iButton;
+        }
+        else if(editor->iButton == 5)
+        {
+            editor->quitButton.status &= ~RV_BIT_HOVER;
+            editor->saveButton.status |= RV_BIT_HOVER;
+            editor->iButton = 3;
+        }
+
+        return;
     }
 
-    if(editor->iButton == 0)
-    {
-        editor->quitButton.status |= RV_BIT_HOVER;
-    }
-    else if(editor->iButton == 2)
-    {
-        editor->loadButton.status &= ~RV_BIT_HOVER;
-        editor->newButton.status  |= RV_BIT_HOVER;
-        --editor->iButton;
-    }
-    else if(editor->iButton == 3)
-    {
-        editor->saveButton.status &= ~RV_BIT_HOVER;
-        editor->loadButton.status |= RV_BIT_HOVER;
-        --editor->iButton;
-    }
-    else if(editor->iButton == 4)
-    {
-        editor->saveasButton.status &= ~RV_BIT_HOVER;
-        editor->saveButton.status   |= RV_BIT_HOVER;
-        --editor->iButton;
-    }
-    else if(editor->previousState && editor->iButton == 5)
-    {
-        editor->quitButton.status   &= ~RV_BIT_HOVER;
-        editor->saveasButton.status |= RV_BIT_HOVER;
-        --editor->iButton;
-    }
-    else if(editor->iButton == 5)
-    {
-        editor->quitButton.status &= ~RV_BIT_HOVER;
-        editor->saveButton.status |= RV_BIT_HOVER;
-        editor->iButton = 3;
-    }
-
-    return;
-
-down:
+// downward
     if(editor->iButton == 5)
     {
         return;
